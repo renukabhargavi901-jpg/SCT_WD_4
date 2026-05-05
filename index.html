@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do App</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+  color: white;
+}
+
+/* CONTAINER */
+.container {
+  width: 420px;
+  background: #1b1b2f;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* TITLE */
+h1 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+/* INPUTS */
+input, button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+}
+
+input[type="text"],
+input[type="datetime-local"] {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+/* ADD BUTTON BELOW */
+.add-btn {
+  width: 100%;
+  background: #34ace0;
+  color: white;
+  cursor: pointer;
+  margin-bottom: 15px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.add-btn:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+/* TASK LIST */
+ul {
+  list-style: none;
+}
+
+/* TASK ITEM */
+li {
+  background: #2c2c54;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+/* TASK TEXT */
+.task-text {
+  font-size: 16px;
+}
+
+/* DATE */
+.task-time {
+  font-size: 12px;
+  color: #ccc;
+  margin-top: 5px;
+}
+
+/* BUTTON ROW */
+.actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* BUTTONS */
+.actions button {
+  flex: 1;
+  margin: 3px;
+  padding: 6px;
+  font-size: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* COLORS */
+.complete-btn { background: #33d9b2; }
+.edit-btn { background: #fbc531; }
+.delete-btn { background: #ff5252; }
+
+.actions button:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* COMPLETED */
+.complete {
+  text-decoration: line-through;
+  color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>TO-DO APP</h1>
+
+  <!-- INPUT -->
+  <input type="text" id="taskInput" placeholder="Enter task">
+  <input type="datetime-local" id="taskTime">
+
+  <!-- ADD BUTTON BELOW -->
+  <button class="add-btn" onclick="addTask()">Add Task</button>
+
+  <!-- TASK LIST -->
+  <ul id="taskList"></ul>
+</div>
+
+<script>
+function addTask() {
+  const taskInput = document.getElementById("taskInput");
+  const taskTime = document.getElementById("taskTime");
+
+  if (taskInput.value === "") return;
+
+  const li = document.createElement("li");
+
+  li.innerHTML = `
+    <div class="task-text">${taskInput.value}</div>
+    <div class="task-time">${taskTime.value || ""}</div>
+
+    <div class="actions">
+      <button class="complete-btn" onclick="toggleComplete(this)">Completed</button>
+      <button class="edit-btn" onclick="editTask(this)">Edit</button>
+      <button class="delete-btn" onclick="deleteTask(this)">Delete</button>
+    </div>
+  `;
+
+  document.getElementById("taskList").appendChild(li);
+
+  taskInput.value = "";
+  taskTime.value = "";
+}
+
+/* COMPLETE */
+function toggleComplete(btn) {
+  const task = btn.closest("li").querySelector(".task-text");
+  task.classList.toggle("complete");
+}
+
+/* DELETE */
+function deleteTask(btn) {
+  btn.closest("li").remove();
+}
+
+/* EDIT */
+function editTask(btn) {
+  const task = btn.closest("li").querySelector(".task-text");
+  const newText = prompt("Edit task:", task.innerText);
+  if (newText) task.innerText = newText;
+}
+</script>
+
+</body>
+</html>
